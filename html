@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Web UI Rating Survey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .form-content {
+            padding: 40px;
+        }
+        
+        .website-section {
+            margin-bottom: 40px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fafafa;
+        }
+        
+        .website-header {
+            background: #f5f5f5;
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .website-title {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .website-url {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 500;
+            margin-right: 15px;
+        }
+        
+        .website-url:hover {
+            text-decoration: underline;
+        }
+        
+        .visit-button {
+            background: #3498db;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .visit-button:hover {
+            background: #2c3e50;
+        }
+        
+        /* Screenshot placeholder instead of iframe */
+        .website-preview {
+            width: 100%;
+            height: 400px;
+            background: #f8f9fa;
+            border: 2px dashed #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .preview-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+        
+        .rating-section {
+            padding: 30px;
+            background: white;
+        }
+        
+        .rating-group {
+            margin-bottom: 25px;
+        }
+        
+        .rating-label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: block;
+            font-size: 1.1em;
+        }
+        
+        .star-rating {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .star {
+            font-size: 24px;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .star:hover,
+        .star.active {
+            color: #ffd700;
+        }
+        
+        .slider-container {
+            margin: 15px 0;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 6px;
+            background: #ddd;
+            border-radius: 3px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #3498db;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #3498db;
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .slider-value {
+            text-align: center;
+            font-weight: bold;
+            color: #3498db;
+            margin-top: 5px;
+        }
+        
+        .textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        .textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(45deg, #3498db, #2c3e50);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2c3e50);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 18px;
+        }
+        
+        @media (max-width: 768px) {
+            .website-preview {
+                height: 250px;
+            }
+            
+            .form-content {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .star {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Enterprise Web UI Rating Survey</h1>
+            <p>Help us evaluate the user interface design of leading enterprise software platforms</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progressBar"></div>
+        </div>
+        
+        <form class="form-content" id="surveyForm" name="ui-survey" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <!-- Hidden fields for Netlify -->
+            <input type="hidden" name="form-name" value="ui-survey" />
+            <div class="hidden">
+                <input name="bot-field" />
+            </div>
+            
+            <!-- Website 1: Twilio -->
+            <div class="website-section" data-site="twilio">
+                <div class="website-header">
+                    <h2 class="website-title">Twilio Communications Platform</h2>
+                    <a href="https://www.twilio.com/en-us" target="_blank" class="website-url">
+                        https://www.twilio.com/en-us
+                    </a>
+                    <a href="https://www.twilio.com/en-us" target="_blank" class="visit-button">
+                        🔗 Visit Website
+                    </a>
+                </div>
+                
+                <div class="website-preview">
+                    <div class="preview-icon">🌐</div>
+                    <p><strong>Click "Visit Website" above to view Twilio's interface</strong></p>
+                    <p>Then return here to rate the UI design</p>
+                </div>
+                
+                <div class="rating-section">
+                    <div class="rating-group">
+                        <label class="rating-label">Overall Design Quality ⭐</label>
+                        <div class="star-rating" data-rating="twilio-design">
+                            <span class="star" data-value="1">★</span>
+                            <span class="star" data-value="2">★</span>
+                            <span class="star" data-value="3">★</span>
+                            <span class="star" data-value="4">★</span>
+                            <span class="star" data-value="5">★</span>
+                        </div>
+                        <input type="hidden" name="twilio-design" value="" />
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Navigation Usability (1-10) 🧭</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="twilio-navigation">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Visual Appeal (1-10) 🎨</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="twilio-visual">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Content Organization (1-10) 📋</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="twilio-content">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Additional Comments 💭</label>
+                        <textarea class="textarea" name="twilio-comments" 
+                                  placeholder="Share your thoughts about Twilio's UI design..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Website 2: Splunk -->
+            <div class="website-section" data-site="splunk">
+                <div class="website-header">
+                    <h2 class="website-title">Splunk Data Analytics Platform</h2>
+                    <a href="https://www.splunk.com/" target="_blank" class="website-url">
+                        https://www.splunk.com/
+                    </a>
+                    <a href="https://www.splunk.com/" target="_blank" class="visit-button">
+                        🔗 Visit Website
+                    </a>
+                </div>
+                
+                <div class="website-preview">
+                    <div class="preview-icon">📊</div>
+                    <p><strong>Click "Visit Website" above to view Splunk's interface</strong></p>
+                    <p>Then return here to rate the UI design</p>
+                </div>
+                
+                <div class="rating-section">
+                    <div class="rating-group">
+                        <label class="rating-label">Overall Design Quality ⭐</label>
+                        <div class="star-rating" data-rating="splunk-design">
+                            <span class="star" data-value="1">★</span>
+                            <span class="star" data-value="2">★</span>
+                            <span class="star" data-value="3">★</span>
+                            <span class="star" data-value="4">★</span>
+                            <span class="star" data-value="5">★</span>
+                        </div>
+                        <input type="hidden" name="splunk-design" value="" />
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Navigation Usability (1-10) 🧭</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="splunk-navigation">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Visual Appeal (1-10) 🎨</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="splunk-visual">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Content Organization (1-10) 📋</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="splunk-content">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Additional Comments 💭</label>
+                        <textarea class="textarea" name="splunk-comments" 
+                                  placeholder="Share your thoughts about Splunk's UI design..."></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Website 3: Tableau -->
+            <div class="website-section" data-site="tableau">
+                <div class="website-header">
+                    <h2 class="website-title">Tableau Data Visualization</h2>
+                    <a href="https://www.tableau.com/" target="_blank" class="website-url">
+                        https://www.tableau.com/
+                    </a>
+                    <a href="https://www.tableau.com/" target="_blank" class="visit-button">
+                        🔗 Visit Website
+                    </a>
+                </div>
+                
+                <div class="website-preview">
+                    <div class="preview-icon">📈</div>
+                    <p><strong>Click "Visit Website" above to view Tableau's interface</strong></p>
+                    <p>Then return here to rate the UI design</p>
+                </div>
+                
+                <div class="rating-section">
+                    <div class="rating-group">
+                        <label class="rating-label">Overall Design Quality ⭐</label>
+                        <div class="star-rating" data-rating="tableau-design">
+                            <span class="star" data-value="1">★</span>
+                            <span class="star" data-value="2">★</span>
+                            <span class="star" data-value="3">★</span>
+                            <span class="star" data-value="4">★</span>
+                            <span class="star" data-value="5">★</span>
+                        </div>
+                        <input type="hidden" name="tableau-design" value="" />
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Navigation Usability (1-10) 🧭</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="tableau-navigation">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Visual Appeal (1-10) 🎨</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="tableau-visual">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Content Organization (1-10) 📋</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="tableau-content">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Additional Comments 💭</label>
+                        <textarea class="textarea" name="tableau-comments" 
+                                  placeholder="Share your thoughts about Tableau's UI design..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Website 4: Snowflake -->
+            <div class="website-section" data-site="snowflake">
+                <div class="website-header">
+                    <h2 class="website-title">Snowflake Cloud Data Platform</h2>
+                    <a href="https://www.snowflake.com/en/" target="_blank" class="website-url">
+                        https://www.snowflake.com/en/
+                    </a>
+                    <a href="https://www.snowflake.com/en/" target="_blank" class="visit-button">
+                        🔗 Visit Website
+                    </a>
+                </div>
+                
+                <div class="website-preview">
+                    <div class="preview-icon">❄️</div>
+                    <p><strong>Click "Visit Website" above to view Snowflake's interface</strong></p>
+                    <p>Then return here to rate the UI design</p>
+                </div>
+                
+                <div class="rating-section">
+                    <div class="rating-group">
+                        <label class="rating-label">Overall Design Quality ⭐</label>
+                        <div class="star-rating" data-rating="snowflake-design">
+                            <span class="star" data-value="1">★</span>
+                            <span class="star" data-value="2">★</span>
+                            <span class="star" data-value="3">★</span>
+                            <span class="star" data-value="4">★</span>
+                            <span class="star" data-value="5">★</span>
+                        </div>
+                        <input type="hidden" name="snowflake-design" value="" />
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Navigation Usability (1-10) 🧭</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="snowflake-navigation">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Visual Appeal (1-10) 🎨</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="snowflake-visual">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Content Organization (1-10) 📋</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="snowflake-content">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Additional Comments 💭</label>
+                        <textarea class="textarea" name="snowflake-comments" 
+                                  placeholder="Share your thoughts about Snowflake's UI design..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Website 5: Workday -->
+            <div class="website-section" data-site="workday">
+                <div class="website-header">
+                    <h2 class="website-title">Workday Enterprise Management</h2>
+                    <a href="https://www.workday.com/" target="_blank" class="website-url">
+                        https://www.workday.com/
+                    </a>
+                    <a href="https://www.workday.com/" target="_blank" class="visit-button">
+                        🔗 Visit Website
+                    </a>
+                </div>
+                
+                <div class="website-preview">
+                    <div class="preview-icon">💼</div>
+                    <p><strong>Click "Visit Website" above to view Workday's interface</strong></p>
+                    <p>Then return here to rate the UI design</p>
+                </div>
+                
+                <div class="rating-section">
+                    <div class="rating-group">
+                        <label class="rating-label">Overall Design Quality ⭐</label>
+                        <div class="star-rating" data-rating="workday-design">
+                            <span class="star" data-value="1">★</span>
+                            <span class="star" data-value="2">★</span>
+                            <span class="star" data-value="3">★</span>
+                            <span class="star" data-value="4">★</span>
+                            <span class="star" data-value="5">★</span>
+                        </div>
+                        <input type="hidden" name="workday-design" value="" />
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Navigation Usability (1-10) 🧭</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="workday-navigation">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Visual Appeal (1-10) 🎨</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="workday-visual">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Content Organization (1-10) 📋</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="workday-content">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Additional Comments 💭</label>
+                        <textarea class="textarea" name="workday-comments" 
+                                  placeholder="Share your thoughts about Workday's UI design..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Website 6: ServiceNow -->
+            <div class="website-section" data-site="servicenow">
+                <div class="website-header">
+                    <h2 class="website-title">ServiceNow Digital Workflows</h2>
+                    <a href="https://www.servicenow.com/" target="_blank" class="website-url">
+                        https://www.servicenow.com/
+                    </a>
+                    <a href="https://www.servicenow.com/" target="_blank" class="visit-button">
+                        🔗 Visit Website
+                    </a>
+                </div>
+                
+                <div class="website-preview">
+                    <div class="preview-icon">⚙️</div>
+                    <p><strong>Click "Visit Website" above to view ServiceNow's interface</strong></p>
+                    <p>Then return here to rate the UI design</p>
+                </div>
+                
+                <div class="rating-section">
+                    <div class="rating-group">
+                        <label class="rating-label">Overall Design Quality ⭐</label>
+                        <div class="star-rating" data-rating="servicenow-design">
+                            <span class="star" data-value="1">★</span>
+                            <span class="star" data-value="2">★</span>
+                            <span class="star" data-value="3">★</span>
+                            <span class="star" data-value="4">★</span>
+                            <span class="star" data-value="5">★</span>
+                        </div>
+                        <input type="hidden" name="servicenow-design" value="" />
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Navigation Usability (1-10) 🧭</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="servicenow-navigation">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Visual Appeal (1-10) 🎨</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="servicenow-visual">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Content Organization (1-10) 📋</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="servicenow-content">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Additional Comments 💭</label>
+                        <textarea class="textarea" name="servicenow-comments" 
+                                  placeholder="Share your thoughts about ServiceNow's UI design..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Website 7: Oracle Cloud -->
+            <div class="website-section" data-site="oracle">
+                <div class="website-header">
+                    <h2 class="website-title">Oracle Cloud Infrastructure</h2>
+                    <a href="https://www.oracle.com/cloud/" target="_blank" class="website-url">
+                        https://www.oracle.com/cloud/
+                    </a>
+                    <a href="https://www.oracle.com/cloud/" target="_blank" class="visit-button">
+                        🔗 Visit Website
+                    </a>
+                </div>
+                
+                <div class="website-preview">
+                    <div class="preview-icon">☁️</div>
+                    <p><strong>Click "Visit Website" above to view Oracle Cloud's interface</strong></p>
+                    <p>Then return here to rate the UI design</p>
+                </div>
+                
+                <div class="rating-section">
+                    <div class="rating-group">
+                        <label class="rating-label">Overall Design Quality ⭐</label>
+                        <div class="star-rating" data-rating="oracle-design">
+                            <span class="star" data-value="1">★</span>
+                            <span class="star" data-value="2">★</span>
+                            <span class="star" data-value="3">★</span>
+                            <span class="star" data-value="4">★</span>
+                            <span class="star" data-value="5">★</span>
+                        </div>
+                        <input type="hidden" name="oracle-design" value="" />
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Navigation Usability (1-10) 🧭</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="oracle-navigation">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Visual Appeal (1-10) 🎨</label>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" 
+                                   class="slider" name="oracle-visual">
+                            <div class="slider-value">5</div>
+                        </div>
+                    </div>
+                    
+                    <div class="rating-group">
+                        <label class="rating-label">Content
